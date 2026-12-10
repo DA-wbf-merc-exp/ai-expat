@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}AI training platforms compared: pay, open roles and how hard they are to get into | {{ site.name }}{% endblock %}
+{% block description %}Compare {{ platforms|length }} AI training platforms by open roles, measured pay and how selective onboarding is. Updated daily.{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <header style="margin-bottom:30px">
+    <p class="eyebrow">Platforms · updated {{ stats.updated }}</p>
+    <h1 style="font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:14px">AI training platforms, compared</h1>
+    <p class="intro">Every platform pays differently and screens differently. Pay figures below are measured from the roles each platform has open today. "Getting in" is our editorial read of how demanding onboarding is, based on each platform's published process; platforms do not publish acceptance rates, so treat it as a guide rather than a statistic.</p>
+  </header>
+
+  <ol class="plist">
+    {% for p in platforms %}
+    <li class="pcard">
+      <div class="pcard-head">
+        <span class="rank">{{ loop.index }}</span>
+        <div>
+          <h2><a href="{{ url('/platforms/' ~ p.slug ~ '/') }}">{{ p.name }}</a></h2>
+          <p>{% if p.focus %}Mostly {{ p.focus[:2]|join(' and ') }}{% else %}No public job feed{% endif %}</p>
+        </div>
+        <a class="btn btn-gold btn-sm" href="{{ p.join_url }}" target="_blank" rel="{% if p.join_is_referral %}sponsored {% endif %}nofollow noopener">Join {{ p.name }} {{ icon('out') }}</a>
+      </div>
+      <p style="margin:0;color:var(--muted)">{{ p.about }}</p>
+      <dl class="pstats">
+        <div><dt>Open roles</dt><dd>{% if p.count %}<a href="{{ url('/') }}?platform={{ p.slug }}#board">{{ '{:,}'.format(p.count) }}</a>{% else %}<span class="muted">Not listed publicly</span>{% endif %}</dd></div>
+        <div><dt>Hourly pay today</dt><dd>{% if p.stats %}{{ p.stats.low }}–{{ p.stats.high }}/hr<small>median {{ p.stats.median }} across {{ p.stats.count }} roles</small>{% else %}<span class="muted">Not enough stated rates</span>{% endif %}</dd></div>
+        <div><dt>Getting in</dt><dd><span class="level-{{ p.getting_in }}">{{ p.getting_in_label }}</span><small>editorial estimate</small></dd></div>
+      </dl>
+      <div class="plinks">
+        <a href="{{ url('/platforms/' ~ p.slug ~ '/') }}">How {{ p.name }} screens applicants</a>
+        {% if p.count %}<a href="{{ url('/') }}?platform={{ p.slug }}#board">See {{ p.name }} jobs</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="note">Ordered by number of open roles today. Platforms without a public job feed are listed last and link to their own sign-up page.</p>
+</div>
+{% endblock %}

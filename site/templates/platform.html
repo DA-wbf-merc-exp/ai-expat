@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "_macros.html" import job_row, icon %}
+{% block title %}{{ platform.name }}: pay, open roles and how to get in | {{ site.name }}{% endblock %}
+{% block description %}{{ platform.about }}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url('/platforms/') }}">Platforms</a> / <span>{{ platform.name }}</span></nav>
+
+  <header class="page-head">
+    <span class="mono" aria-hidden="true">{{ platform.name[0]|upper }}</span>
+    <div style="flex:1;min-width:0">
+      <h1>{{ platform.name }}</h1>
+      <p class="page-sub">{% if platform.focus %}Mostly {{ platform.focus|join(', ') }}{% else %}No public job feed{% endif %}</p>
+    </div>
+  </header>
+
+  <p class="intro">{{ platform.about }}</p>
+  <p style="margin:22px 0 34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <a class="btn btn-gold" href="{{ platform.join_url }}" target="_blank" rel="{% if platform.join_is_referral %}sponsored {% endif %}nofollow noopener">Join {{ platform.name }} {{ icon('out') }}</a>
+    {% if platform.count %}<a class="btn btn-ghost" href="{{ url('/') }}?platform={{ platform.slug }}#board">See all {{ '{:,}'.format(platform.count) }} {{ platform.name }} jobs</a>{% endif %}
+  </p>
+  {% if platform.join_is_referral %}<p class="apply-note" style="margin:-20px 0 30px">The Join button is a referral link: {{ site.name }} may earn a bonus if you join, at no cost to you.</p>{% endif %}
+
+  <div class="tiles">
+    <div class="tile">
+      <p class="tile-label">Open roles today</p>
+      {% if platform.count %}<p class="tile-value">{{ '{:,}'.format(platform.count) }}</p>
+      <p class="tile-note">Read from {{ platform.name }}'s public job pages{% if platform.status.updated %} on {{ platform.status.updated }}{% endif %}.</p>
+      {% else %}<p class="tile-value is-text">Not listed publicly</p>
+      <p class="tile-note">{{ platform.name }} shows its projects only after you sign up.</p>{% endif %}
+    </div>
+    <div class="tile">
+      <p class="tile-label">Hourly pay</p>
+      {% if platform.stats %}<p class="tile-value">{{ platform.stats.low }}–{{ platform.stats.high }}</p>
+      <p class="tile-note">Median {{ platform.stats.median }}/hr, measured from the {{ platform.stats.count }} open roles that state an hourly rate.</p>
+      {% else %}<p class="tile-value is-text">Not enough data</p>
+      <p class="tile-note">Too few open roles state an hourly rate to measure a range.</p>{% endif %}
+    </div>
+    <div class="tile">
+      <p class="tile-label">Getting in</p>
+      <p class="tile-value is-text"><span class="level-{{ platform.getting_in }}">{{ platform.getting_in_label }}</span></p>
+      <p class="tile-note">{{ platform.getting_in_meaning }} Editorial estimate, not a measured acceptance rate.</p>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:18px">
+    <section class="panel">
+      <h2>How {{ platform.name }} screens applicants</h2>
+      <ol class="steps">{% for step in platform.screening %}<li><span>{{ step }}</span></li>{% endfor %}</ol>
+    </section>
+    <section class="panel" style="margin-top:0">
+      <h2>Improving your chances</h2>
+      <p>{{ platform.tips }}</p>
+      <div class="callout"><p>No legitimate AI training platform charges you to apply, to take a test or to be paid. If anyone asks for money, it is not {{ platform.name }}.</p></div>
+      <p style="margin:16px 0 0"><a href="{{ url('/guide/') }}#chances">What are my chances of getting in?</a></p>
+    </section>
+  </div>
+
+  {% if latest %}
+  <h2 class="section-title">Newest {{ platform.name }} roles</h2>
+  <ul class="rows">{% for job in latest %}{{ job_row(job) }}{% endfor %}</ul>
+  {% if platform.count > latest|length %}<p class="more"><a class="btn btn-ghost" href="{{ url('/') }}?platform={{ platform.slug }}#board">See all {{ '{:,}'.format(platform.count) }} {{ platform.name }} jobs</a></p>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

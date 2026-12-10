@@ -1,0 +1,184 @@
+{
+  "_notes": [
+    "One entry per platform. 'source' tells the daily crawler where its jobs come from; null means the platform is listed in the directory but has no public job feed.",
+    "'getting_in' is an editorial estimate of how hard onboarding is (open / moderate / selective / very-selective). It is not a measured acceptance rate.",
+    "To add a platform that hires through Lever or Workable, copy the 'rws' or 'mindrift' entry and change the board/account name."
+  ],
+  "reviewed": "2026-12-10",
+  "platforms": [
+    {
+      "slug": "mercor",
+      "name": "Mercor",
+      "url": "https://work.mercor.com/explore",
+      "source": { "type": "mercor" },
+      "about": "Mercor connects professionals with AI labs for paid evaluation, data and expert-review projects. One profile covers every listing, and most roles are contract work billed by the hour.",
+      "getting_in": "selective",
+      "screening": [
+        "Create a profile and upload your CV.",
+        "Complete an AI-led interview for the role (most listings ask for one).",
+        "Some projects add a domain assessment or a short paid work trial.",
+        "If you are selected you get an offer, then contract, identity and payment setup."
+      ],
+      "tips": "Apply to the specific listings that match your background rather than only creating a profile. Listings stay open while a project fills, so earlier applications tend to be reviewed first."
+    },
+    {
+      "slug": "micro1",
+      "name": "micro1",
+      "url": "https://www.micro1.ai/experts/opportunities",
+      "source": { "type": "micro1" },
+      "about": "micro1 runs human-data projects for AI labs and enterprises and staffs them with vetted experts, from generalists to robotics data collectors and licensed professionals.",
+      "getting_in": "selective",
+      "screening": [
+        "Apply to a role with your CV and LinkedIn profile.",
+        "Take an interview with micro1's AI interviewer.",
+        "Some roles add a domain test or short screening questions.",
+        "Onboarding and project assignment once a matching project has room."
+      ],
+      "tips": "The AI interview is recorded and scored, so treat it like a real one: quiet room, working camera and microphone, and concrete examples from your own work."
+    },
+    {
+      "slug": "terac",
+      "name": "Terac",
+      "url": "https://terac.com/opportunities",
+      "source": { "type": "terac" },
+      "about": "Terac runs paid research studies and expert tasks for AI teams: interviews, surveys, evaluations and data labelling. Many opportunities are one-off sessions rather than long projects, and each lists how many spots are left.",
+      "getting_in": "moderate",
+      "screening": [
+        "Create a profile and connect LinkedIn (done once, counts for every opportunity).",
+        "Apply to an opportunity; most start with a short screening interview.",
+        "If you fit the study and spots remain, you are accepted and scheduled."
+      ],
+      "tips": "Studies target very specific people (a job title, a country, a tool you use). Apply only where you genuinely match, and do it quickly: spots are limited and fill in order."
+    },
+    {
+      "slug": "handshake",
+      "name": "Handshake AI",
+      "url": "https://joinhandshake.com/ai",
+      "source": { "type": "handshake" },
+      "about": "Handshake, the student and early-career network, runs an AI program that pays degree-holders and working professionals to write and review training tasks for AI models. Roles are organised by field and degree level.",
+      "getting_in": "selective",
+      "screening": [
+        "Sign up with a Handshake account and pick the role that matches your field.",
+        "Verify your identity and education.",
+        "Complete the onboarding and assessment for a project.",
+        "Work starts when a project in your field opens; the program runs year-round."
+      ],
+      "tips": "Most roles name the degrees they accept, and many require US work authorization. Check the role page for both before applying."
+    },
+    {
+      "slug": "turing",
+      "name": "Turing",
+      "url": "https://work.turing.com/jobs",
+      "source": { "type": "turing" },
+      "about": "Turing began as a marketplace for remote software engineers and now supplies AI labs with vetted engineers and domain experts for model training, evaluation and benchmarking.",
+      "getting_in": "selective",
+      "screening": [
+        "Create a profile and apply to a role.",
+        "Pass Turing's vetting for the role: skills assessments and, for some roles, an interview.",
+        "Some projects require a client certification after onboarding.",
+        "Matching depends on the project's region, hours and start-date requirements."
+      ],
+      "tips": "Role pages spell out weekly hours, time-zone overlap and contract length. Being able to meet those exactly matters as much as the skills test."
+    },
+    {
+      "slug": "alignerr",
+      "name": "Alignerr",
+      "url": "https://www.alignerr.com/jobs",
+      "source": { "type": "alignerr", "merge_variants": true },
+      "about": "Alignerr is Labelbox's expert network for AI training work: coding, STEM, language, audio and general evaluation projects. Many roles are posted once per city or language.",
+      "getting_in": "selective",
+      "screening": [
+        "Apply to a role with your CV.",
+        "Complete an AI-led interview.",
+        "Take a skills assessment for your domain.",
+        "Get matched to projects as they open."
+      ],
+      "tips": "Apply to one posting for a role rather than every city variant of it; the screening is the same."
+    },
+    {
+      "slug": "mindrift",
+      "name": "Mindrift",
+      "url": "https://mindrift.ai/apply",
+      "source": { "type": "workable", "account": "toloka-ai", "merge_variants": true },
+      "about": "Mindrift, from Toloka, offers freelance AI training projects: writing and editing, domain-expert review, and paid data-collection studies, some of them in person.",
+      "getting_in": "moderate",
+      "screening": [
+        "Apply through the posting for a specific project.",
+        "Pass a qualification test or screening for that project.",
+        "Complete onboarding and project training.",
+        "Tasks are released while the project is active."
+      ],
+      "tips": "Projects are tied to a country or language, and in-person studies to a city. Check the location on the posting first."
+    },
+    {
+      "slug": "rws",
+      "name": "RWS TrainAI",
+      "url": "https://jobs.lever.co/rws",
+      "source": { "type": "lever", "board": "rws", "team": "TrainAI" },
+      "about": "TrainAI is the AI data arm of RWS, the language-services company. Its board is heavy on language-specific work: speech recording, transcription, annotation and evaluation across many locales.",
+      "getting_in": "moderate",
+      "screening": [
+        "Apply through the posting for your language or locale.",
+        "Take a language or skills test where the project needs one.",
+        "Register as a freelance vendor and complete onboarding."
+      ],
+      "tips": "Native-level fluency in the posting's language is usually the real requirement. Apply to the locale you actually live in."
+    },
+    {
+      "slug": "outlier",
+      "name": "Outlier",
+      "url": "https://outlier.ai/",
+      "source": null,
+      "about": "Outlier, from Scale AI, offers project-based AI training work for generalists, coders, linguists and domain experts. It does not publish a public job feed, so its roles are not listed on our board.",
+      "getting_in": "moderate",
+      "screening": [
+        "Sign up and submit your background.",
+        "Complete skills screening and onboarding assessments.",
+        "Projects are assigned when one that fits your profile has capacity."
+      ],
+      "tips": "Onboarding courses and assessments are typically timed. Read the project guidelines fully before starting them."
+    },
+    {
+      "slug": "dataannotation",
+      "name": "DataAnnotation",
+      "url": "https://www.dataannotation.tech/",
+      "source": null,
+      "about": "DataAnnotation offers self-serve AI training tasks you pick up from a dashboard: writing, evaluation, coding and specialist work. There is no public job feed; you apply once and qualify for projects.",
+      "getting_in": "selective",
+      "screening": [
+        "Sign up and take the starter assessment.",
+        "If you pass, projects appear in your dashboard.",
+        "Further qualification tests unlock higher-paid specialist projects."
+      ],
+      "tips": "The starter assessment is the whole application. Take your time and write carefully; applicants who are not accepted commonly report hearing nothing back."
+    },
+    {
+      "slug": "crowdgen",
+      "name": "Appen CrowdGen",
+      "url": "https://crowdgen.com/",
+      "source": null,
+      "about": "CrowdGen is Appen's contributor platform for data collection, annotation, transcription and evaluation projects in many languages and countries. Projects are browsed after you register.",
+      "getting_in": "open",
+      "screening": [
+        "Register and complete your profile, including languages.",
+        "Apply to individual projects.",
+        "Pass the project's qualification quiz or exam."
+      ],
+      "tips": "A complete profile (languages, devices, location) decides which projects you are shown."
+    },
+    {
+      "slug": "oneforma",
+      "name": "OneForma",
+      "url": "https://www.oneforma.com/",
+      "source": null,
+      "about": "OneForma, by Centific, lists data collection, transcription, translation and annotation projects for a global crowd, much of it language- and locale-specific.",
+      "getting_in": "open",
+      "screening": [
+        "Create an account and complete your profile.",
+        "Apply to projects that match your language and country.",
+        "Complete the project's certification or test."
+      ],
+      "tips": "Most projects are tied to a language and country of residence, so filter by yours first."
+    }
+  ]
+}

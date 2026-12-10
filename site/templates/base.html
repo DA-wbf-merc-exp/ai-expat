@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.name }}: AI training jobs for generalists and experts{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+<meta name="theme-color" content="#070708">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+{% if site_url %}<meta property="og:image" content="{{ site_url }}{{ url('/static/img/og.png') }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ url('/static/img/favicon.ico') }}" sizes="any">
+<link rel="icon" href="{{ url('/static/img/logo.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ url('/static/img/apple-touch-icon.png') }}">
+<link rel="stylesheet" href="{{ url('/static/css/styles.css') }}?v={{ asset_version }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.9 3 2.9 15 0 18M12 3c-2.9 3-2.9 15 0 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7.5 3v3c0 3 4.5 4 4.5 6s-4.5 3-4.5 6v3M16.5 3v3c0 3-4.5 4-4.5 6s4.5 3 4.5 6v3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16l8-8M9.5 8H16v6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ url('/') }}">
+      <img src="{{ url('/static/img/logo.svg') }}" width="40" height="40" alt="">
+      <span class="brand-name">{{ site.name }}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url('/') }}"{% if active == 'jobs' %} aria-current="page"{% endif %}>Jobs</a>
+      <a href="{{ url('/platforms/') }}"{% if active == 'platforms' %} aria-current="page"{% endif %}>Platforms</a>
+      <a href="{{ url('/guide/') }}"{% if active == 'guide' %} aria-current="page"{% endif %}><span class="nav-long">AI training </span>guide</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="{{ url('/') }}">
+        <img src="{{ url('/static/img/logo.svg') }}" width="34" height="34" alt="">
+        <span class="brand-name">{{ site.name }}</span>
+      </a>
+      <p class="footer-tag">{{ site.tagline }}</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="{{ url('/') }}">All jobs</a></li>
+        <li><a href="{{ url('/platforms/') }}">Platforms compared</a></li>
+        <li><a href="{{ url('/guide/') }}">AI training guide</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <p>Listings are gathered automatically each day from the platforms' own public job pages{% if stats.updated %} (last update {{ stats.updated }}){% endif %}. Roles change and close quickly, so confirm the details on the platform before you apply.</p>
+      <p>Some links to platforms are referral links. If you sign up or are accepted through one, {{ site.name }} may earn a bonus at no cost to you. It never changes which jobs are listed or how they are ordered.</p>
+      {% if site.contact_email %}<p>Questions, corrections or removal requests: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
+    </div>
+  </div>
+  <div class="wrap footer-base">© {{ year }} {{ site.name }}. Not affiliated with the platforms listed. Platform names belong to their owners.</div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

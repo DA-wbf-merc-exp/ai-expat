@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_macros.html" import job_row, icon, open_to %}
+{% block title %}{{ job.title }} at {{ job.platform_name }}{% if job.pay.text %} ({{ job.pay.text }}){% endif %} | {{ site.name }}{% endblock %}
+{% block description %}{{ job.summary or (job.title ~ ' on ' ~ job.platform_name) }}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{{ url('/') }}">Jobs</a> / <a href="{{ url('/platforms/' ~ job.platform ~ '/') }}">{{ job.platform_name }}</a> / <span>{{ job.title }}</span>
+  </nav>
+
+  <header class="page-head">
+    <span class="mono" aria-hidden="true">{{ job.platform_name[0]|upper }}</span>
+    <div>
+      <h1>{{ job.title }}</h1>
+      <p class="page-sub">On <a href="{{ url('/platforms/' ~ job.platform ~ '/') }}">{{ job.platform_name }}</a>{% if job.company and job.company|lower != job.platform_name|lower %} for {{ job.company }}{% endif %} · {{ job.category_name }} · {{ job.level_name }}</p>
+    </div>
+  </header>
+
+  <div class="job-layout">
+    <div>
+      <section class="panel">
+        <h2>Job description</h2>
+        {% if job.tags %}
+        <ul class="tags" aria-label="Skills and requirements">{% for tag in job.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+        {% endif %}
+        <div class="prose">
+          {% if job.description_html %}{{ job.description_html|safe }}
+          {% elif job.summary %}<p>{{ job.summary }}</p><p>{{ job.platform_name }} gives the full details on its own listing.</p>
+          {% else %}<p>{{ job.platform_name }} does not publish a description for this role outside its own listing. Open the listing for the full details.</p>{% endif %}
+        </div>
+        <p class="source-note">Description from {{ job.platform_name }}'s public listing{% if stats.updated %}, as gathered on {{ stats.updated }}{% endif %}. {{ site.name }} does not hire for this role; applications are handled by {{ job.platform_name }}. <a href="{{ job.url }}" rel="nofollow noopener" target="_blank">See the original listing</a>.</p>
+      </section>
+
+      {% if related %}
+      <h2 class="section-title">Similar roles on {{ job.platform_name }}</h2>
+      <ul class="rows">{% for other in related %}{{ job_row(other) }}{% endfor %}</ul>
+      {% endif %}
+    </div>
+
+    <aside class="aside">
+      <section class="panel" aria-label="Job details">
+        <dl class="spec">
+          <div><dt>Pay rate</dt><dd>{% if job.pay.text %}<span class="pay">{{ job.pay.text }}</span>{% else %}<span class="muted">Not stated</span>{% endif %}</dd></div>
+          <div><dt>Category</dt><dd>{{ job.category_name }}</dd></div>
+          <div><dt>Experience</dt><dd>{{ job.level_name }}</dd></div>
+          <div><dt>Open to</dt><dd>
+            {%- if job.open_to_full %}{{ job.open_to_full }}{% elif job.location.note and job.location.note|lower == 'remote' %}Remote<small>The listing does not say which countries can apply.</small>{% else %}<span class="muted">Not stated</span>{% endif %}
+            {%- if job.location.note and job.location.note|lower != 'remote' %}<small>{{ job.location.note }}</small>{% endif %}
+          </dd></div>
+          <div><dt>Project length</dt><dd>{% if job.duration.text %}{{ job.duration.text }}{% else %}<span class="muted">Not stated</span>{% endif %}</dd></div>
+          <div><dt>Hours per week</dt><dd>{% if job.hours.text %}{{ job.hours.text }}{% else %}<span class="muted">Not stated</span>{% endif %}</dd></div>
+          <div><dt>Platform</dt><dd><a href="{{ url('/platforms/' ~ job.platform ~ '/') }}">{{ job.platform_name }}</a></dd></div>
+          <div><dt>{{ 'Posted' if job.posted_at else 'Added' }}</dt><dd>{{ job.date_text or 'Not stated' }}{% if not job.posted_at %}<small>The day we first saw it; {{ job.platform_name }} does not give a posting date.</small>{% endif %}</dd></div>
+          {% if job.spots %}<div><dt>Spots left</dt><dd>{{ '{:,}'.format(job.spots) }}</dd></div>{% endif %}
+        </dl>
+        <a class="btn btn-gold btn-lg" href="{{ job.apply_url }}" target="_blank" rel="{% if job.apply_is_referral %}sponsored {% endif %}nofollow noopener">Apply on {{ job.platform_name }} {{ icon('out') }}</a>
+        <p class="apply-note">You finish the application on {{ job.platform_name }}'s own site.{% if job.apply_is_referral %} This is a referral link: {{ site.name }} may earn a bonus if you join, at no cost to you.{% endif %}</p>
+      </section>
+
+      {% if platform %}
+      <section class="panel">
+        <h2>Getting into {{ platform.name }}</h2>
+        <p><span class="level-{{ platform.getting_in }}">{{ platform.getting_in_label }}</span></p>
+        <p class="apply-note" style="margin-top:0">{{ platform.getting_in_meaning }} This is our editorial estimate, not a measured acceptance rate.</p>
+        <p style="margin:14px 0 0"><a href="{{ url('/platforms/' ~ platform.slug ~ '/') }}">How {{ platform.name }} screens applicants</a></p>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

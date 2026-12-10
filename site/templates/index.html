@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_macros.html" import job_card, icon %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI training jobs · {{ stats.jobs_text }} open roles · updated {{ stats.updated }}</p>
+      <h1>You're entering a new digital <span class="nowrap">AI-first</span> world.</h1>
+      <p class="lede">We're helping you get paid for sharing the knowledge AI needs to advance.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#board">Browse {{ stats.jobs_text }} jobs</a>
+        <a class="btn btn-ghost" href="{{ url('/guide/') }}">New to AI training? Start here</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>Open roles today</dt><dd>{{ stats.jobs_text }}</dd></div>
+        <div><dt>Platforms crawled daily</dt><dd>{{ stats.platforms }}</dd></div>
+        {% if stats.overall %}<div><dt>Median hourly rate listed</dt><dd>{{ stats.overall.median }}</dd></div>{% endif %}
+      </dl>
+    </div>
+    <img class="hero-logo" src="{{ url('/static/img/logo.svg') }}" width="360" height="360" alt="">
+  </div>
+</section>
+
+<section class="board wrap" id="board" aria-label="Job board">
+  <div class="board-top">
+    <div class="tabs" role="group" aria-label="Which jobs to show">
+      <button type="button" class="tab is-on" data-view="all" aria-pressed="true">All jobs</button>
+      <button type="button" class="tab" data-view="saved" aria-pressed="false">Saved <span class="tab-count" id="saved-count">0</span></button>
+    </div>
+    <label class="search">
+      {{ icon('search') }}
+      <span class="sr">Search jobs</span>
+      <input type="search" id="q" placeholder="Search a role, skill or platform" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="board-body">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button type="button" class="link-btn" id="clear-all" hidden>Clear all</button>
+        <button type="button" class="icon-btn filters-close" id="filters-close" aria-label="Close filters">{{ icon('x') }}</button>
+      </div>
+      <div id="filter-groups">
+        <p class="filters-loading">Loading filters…</p>
+      </div>
+    </aside>
+
+    <div class="results">
+      <div class="results-bar">
+        <p class="count" id="count" role="status" aria-live="polite">{{ stats.jobs_text }} jobs</p>
+        <div class="results-tools">
+          <button type="button" class="btn btn-ghost btn-sm filters-open" id="filters-open">{{ icon('filter') }}Filters <span class="tab-count" id="active-count" hidden>0</span></button>
+          <label class="sort">
+            <span>Sort by</span>
+            <select id="sort">
+              <option value="new">Newest</option>
+              <option value="pay-desc">Highest pay</option>
+              <option value="pay-asc">Lowest pay</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="active-chips" id="active-chips"></div>
+      <div class="grid" id="grid">
+        {% for job in first_jobs %}{{ job_card(job) }}{% endfor %}
+      </div>
+      <div class="empty" id="empty" hidden>
+        <h3>No jobs match those filters</h3>
+        <p>Try removing a filter or two. New roles are added every day.</p>
+        <button type="button" class="btn btn-ghost" id="empty-clear">Clear all filters</button>
+      </div>
+      <div class="more">
+        <button type="button" class="btn btn-ghost" id="more" hidden>Show more jobs</button>
+      </div>
+      <noscript><p class="note">Showing the {{ first_jobs|length }} newest jobs. Turn on JavaScript to search, filter and sort all {{ stats.jobs_text }}.</p></noscript>
+    </div>
+  </div>
+</section>
+<div class="scrim" id="scrim" hidden></div>
+{% endblock %}
+{% block scripts %}
+<script>window.AIEXPAT = {base: {{ base|tojson_safe }}, data: {{ url('/data/board.json')|tojson_safe }} + "?v={{ asset_version }}"};</script>
+<script src="{{ url('/static/js/board.js') }}?v={{ asset_version }}" defer></script>
+{% endblock %}

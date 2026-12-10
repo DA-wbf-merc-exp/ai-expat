@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% block title %}AI training jobs explained: what the work is, what it pays and your chances of getting in | {{ site.name }}{% endblock %}
+{% block description %}A plain-English guide to AI training work for generalists and experts: what you do, why AI companies pay for it, what it pays today, how screening works and how to improve your chances.{% endblock %}
+{% set faqs = [
+  ('what', 'What is AI training work?'),
+  ('levels', 'What is the difference between a generalist and an expert (SME)?'),
+  ('tasks', 'What do you actually do day to day?'),
+  ('companies', 'Why do AI companies pay for this?'),
+  ('benefits', 'What is in it for you?'),
+  ('pay', 'How much does it pay?'),
+  ('chances', 'What are my chances of getting in?'),
+  ('improve', 'How do I improve my chances?'),
+  ('process', 'What does applying and onboarding look like?'),
+  ('legit', 'Is this legitimate, and how do I avoid scams?'),
+  ('paid', 'How and when do you get paid?'),
+  ('tax', 'What about contracts and tax?'),
+  ('steady', 'Is the work steady enough to rely on?'),
+  ('countries', 'Which countries can apply?'),
+  ('ai', 'Can I use AI tools to do the tasks?'),
+  ('about', 'How does ' ~ site.name ~ ' work, and how does it make money?'),
+] %}
+{% block content %}
+<div class="wrap page">
+  <header style="margin-bottom:38px">
+    <p class="eyebrow">Guide · figures updated {{ stats.updated }}</p>
+    <h1 style="font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:14px">AI training work, explained</h1>
+    <p class="intro">AI models get better when people who know things show them what a good answer looks like. That is now paid work, and you do not need to be a programmer to do it. This guide covers what the work is, who it suits, what it pays today and how hard it is to get in.</p>
+  </header>
+
+  <div class="guide-layout">
+    <nav class="toc" aria-label="Questions">
+      <h2>Questions</h2>
+      <ol>{% for id, question in faqs %}<li><a href="#{{ id }}">{{ question }}</a></li>{% endfor %}</ol>
+    </nav>
+
+    <div class="prose">
+      <section class="faq" id="what">
+        <h2>{{ faqs[0][1] }}</h2>
+        <p>AI models learn from examples and from feedback on their own answers. AI training work is people producing those examples and that feedback. You might write a hard question and its ideal answer, grade a model's response against a checklist, compare two answers and explain which is better, fix code a model wrote, or record your voice reading a script.</p>
+        <p>You will also see it called data annotation, data labelling, human data, model evaluation or RLHF (reinforcement learning from human feedback). The companies building the models rarely hire contributors themselves. They work through platforms like <a href="{{ url('/platforms/') }}">the ones listed here</a>, which recruit, screen and pay people on their behalf.</p>
+      </section>
+
+      <section class="faq" id="levels">
+        <h2>{{ faqs[1][1] }}</h2>
+        <p><strong>Generalist</strong> roles need no particular degree or profession. They need careful reading, clear writing and consistency: rating answers, checking facts, sorting content, recording audio or video, taking part in studies.</p>
+        <p><strong>Expert</strong> roles, often labelled SME (subject-matter expert), need knowledge a model cannot be checked on without you: a physician reviewing medical answers, a lawyer testing legal reasoning, an engineer reviewing code, a PhD writing problems at the edge of a field. They pay more, ask for proof of your background, and have fewer seats.</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Today on {{ site.name }}</th><th>Roles that state an hourly rate</th><th>Median</th><th>Middle half of roles</th></tr></thead>
+          <tbody>
+            {% if stats.generalist %}<tr><td>Generalist</td><td class="num">{{ stats.generalist.count }}</td><td class="num">{{ stats.generalist.median }}/hr</td><td class="num">{{ stats.generalist.q1 }}–{{ stats.generalist.q3 }}/hr</td></tr>{% endif %}
+            {% if stats.expert %}<tr><td>Expert (SME)</td><td class="num">{{ stats.expert.count }}</td><td class="num">{{ stats.expert.median }}/hr</td><td class="num">{{ stats.expert.q1 }}–{{ stats.expert.q3 }}/hr</td></tr>{% endif %}
+          </tbody>
+        </table></div>
+        <p>Many people do both: generalist work in general, expert work in the one field they know well.</p>
+      </section>
+
+      <section class="faq" id="tasks">
+        <h2>{{ faqs[2][1] }}</h2>
+        <ul>
+          <li><strong>Rating and ranking.</strong> Read a model's answer, score it on accuracy, helpfulness and tone, and say why.</li>
+          <li><strong>Writing prompts and ideal answers.</strong> Create realistic questions from your field and the answer a strong professional would give.</li>
+          <li><strong>Rubric evaluation.</strong> Check an answer against a detailed checklist, point by point.</li>
+          <li><strong>Red-teaming.</strong> Try to make a model give wrong, unsafe or inconsistent answers, and document how.</li>
+          <li><strong>Coding tasks.</strong> Review model-written code, write tests, fix bugs in real repositories, judge an AI agent's steps.</li>
+          <li><strong>Data collection.</strong> Record speech, video or photos, or share documents, under clear consent terms.</li>
+          <li><strong>Language work.</strong> Translate, localise, or judge fluency in your native language.</li>
+          <li><strong>Studies and interviews.</strong> One-off paid sessions about how you do your job or use a product.</li>
+        </ul>
+        <p>Almost all of it is remote, done in a browser, and measured on quality. Expect written guidelines for every project, sometimes dozens of pages long, and reviewers who check your work against them.</p>
+      </section>
+
+      <section class="faq" id="companies">
+        <h2>{{ faqs[3][1] }}</h2>
+        <p>Models have already read most of the public internet. What they lack is the knowledge that is not written down anywhere: how an experienced accountant actually closes the books, why one diagnosis is more likely than another, which of two correct-looking programs will fail in production.</p>
+        <ul>
+          <li><strong>Better training data.</strong> Examples written and checked by people who do the work are worth far more than scraped text.</li>
+          <li><strong>Honest measurement.</strong> A lab cannot tell whether its model got better at law without lawyers grading the answers.</li>
+          <li><strong>Safety.</strong> People are paid to find failures before the public does.</li>
+          <li><strong>Reach.</strong> Models need native speakers and local knowledge for every language and market they serve.</li>
+        </ul>
+        <p>Renting an hour from thousands of specialists is faster and cheaper than employing them, which is why this work is organised as flexible contracts.</p>
+      </section>
+
+      <section class="faq" id="benefits">
+        <h2>{{ faqs[4][1] }}</h2>
+        <ul>
+          <li><strong>You are paid for what you already know.</strong> No clients to find and nothing to sell.</li>
+          <li><strong>It is remote and usually flexible.</strong> Many roles let you choose your hours; some ask for a weekly minimum.</li>
+          <li><strong>You see how these models really behave.</strong> Knowing where AI fails in your own field is becoming a professional skill in itself.</li>
+          <li><strong>It fits around other things.</strong> A job, study, caring for family, or time between roles.</li>
+        </ul>
+        <p>The trade-offs are real too. It is contract work with no benefits, projects can pause or end without notice, and getting accepted on a platform is not the same as being given work. See <a href="#steady">whether it is steady enough to rely on</a>.</p>
+      </section>
+
+      <section class="faq" id="pay">
+        <h2>{{ faqs[5][1] }}</h2>
+        <p>It depends mostly on how rare your knowledge is. These figures are measured from the roles open on {{ site.name }} today that state an hourly rate{% if stats.overall %} ({{ stats.overall.count }} of {{ stats.jobs_text }} roles){% endif %}.</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Category</th><th>Open roles</th><th>Median hourly</th><th>Range listed</th></tr></thead>
+          <tbody>
+            {% for row in stats.by_category if row.count %}
+            <tr><td><a href="{{ url('/') }}?cat={{ row.id }}#board">{{ row.name }}</a></td><td class="num">{{ row.count }}</td>
+              <td class="num">{% if row.stats %}{{ row.stats.median }}/hr{% else %}<span class="muted">too few rates</span>{% endif %}</td>
+              <td class="num">{% if row.stats %}{{ row.stats.low }}–{{ row.stats.high }}/hr{% else %}<span class="muted">n/a</span>{% endif %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table></div>
+        <p>Read advertised rates with care:</p>
+        <ul>
+          <li>"Up to" is a ceiling. Your offer depends on your background, country and the project.</li>
+          <li>Per-task and one-time payments are not comparable to hourly rates until you know how long the task takes.</li>
+          <li>Screening interviews and assessments are usually unpaid.</li>
+          <li>An hourly rate tells you nothing about how many hours will be available.</li>
+        </ul>
+      </section>
+
+      <section class="faq" id="chances">
+        <h2>{{ faqs[6][1] }}</h2>
+        <p>Honest answer: for any single role, lower than most people expect. Platforms do not publish acceptance rates, so nobody outside them can give you a real percentage, and you should be wary of anyone who does. What is known is why most applications do not turn into work:</p>
+        <ul>
+          <li><strong>More applicants than seats.</strong> A project may need thirty cardiologists or two hundred Spanish speakers, and thousands apply.</li>
+          <li><strong>Narrow matching.</strong> Roles are filtered on country, language, credential and sometimes the exact tool you use. Near misses are rejected automatically.</li>
+          <li><strong>Screening.</strong> Interviews and tests are scored, and a careless one ends the application.</li>
+          <li><strong>Timing.</strong> Roles close when the project fills. A listing can still be visible after that.</li>
+        </ul>
+        <p>Two things improve the picture. First, a close match changes your odds completely: a licensed professional applying to a role written for that licence is in a very different position from a general applicant. Second, each application is a separate draw, so people who apply to several platforms and several matching roles usually do land something.</p>
+        <div class="callout"><p>The "Getting in" label on each <a href="{{ url('/platforms/') }}">platform page</a> is our editorial estimate of how demanding the onboarding is, based on the platform's published process. It is a guide, not a measured rate.</p></div>
+      </section>
+
+      <section class="faq" id="improve">
+        <h2>{{ faqs[7][1] }}</h2>
+        <ol>
+          <li><strong>Apply where you match exactly.</strong> Use the filters for your field and country, and read the requirements before applying.</li>
+          <li><strong>Make your profile say it plainly.</strong> Put your degree, licence, years of practice, languages and tools at the top, in the same words the listing uses.</li>
+          <li><strong>Treat the AI interview as a real interview.</strong> Quiet room, working camera and microphone, and specific examples from your own work. Do not read from a script.</li>
+          <li><strong>Slow down on assessments.</strong> Read the guidelines twice. Platforms select on quality and consistency, not speed.</li>
+          <li><strong>Do the work yourself.</strong> Using AI to write an assessment is the most common reason people are removed. See <a href="#ai">the note on AI tools</a>.</li>
+          <li><strong>Apply early and finish every step.</strong> Half-finished applications are not reviewed, and identity checks hold up many offers.</li>
+          <li><strong>Spread your applications.</strong> Use several platforms. Each has different clients and different busy periods.</li>
+          <li><strong>Be accurate.</strong> Credentials and location are verified. Misstating either gets accounts closed.</li>
+        </ol>
+      </section>
+
+      <section class="faq" id="process">
+        <h2>{{ faqs[8][1] }}</h2>
+        <ol>
+          <li><strong>Apply</strong> with a CV or profile, often to a specific role.</li>
+          <li><strong>Screening.</strong> An AI-led video interview, a written or skills test, or both.</li>
+          <li><strong>Verification and contract.</strong> Identity check, sometimes proof of education or licence, then a contractor agreement and payment setup.</li>
+          <li><strong>Project training.</strong> Guidelines to study and a qualification quiz. Sometimes paid, often not.</li>
+          <li><strong>Tasks.</strong> Work appears in a queue or is assigned to you.</li>
+          <li><strong>Ongoing review.</strong> Your work is spot-checked. Good scores bring more and better-paid projects; poor scores end access.</li>
+        </ol>
+        <p>The whole thing takes anywhere from a few days to several weeks. Long silences are common and do not always mean no. Each <a href="{{ url('/platforms/') }}">platform page</a> lists its own steps.</p>
+      </section>
+
+      <section class="faq" id="legit">
+        <h2>{{ faqs[9][1] }}</h2>
+        <p>The platforms listed here are real companies that pay real contributors. Because the work is remote and popular, scammers imitate them. A few rules keep you safe:</p>
+        <ul>
+          <li><strong>Never pay.</strong> No genuine platform charges to apply, train, take a test or receive your earnings.</li>
+          <li><strong>Apply only on the platform's own website.</strong> Every Apply button on {{ site.name }} goes to the platform itself.</li>
+          <li><strong>Be suspicious of recruiters on WhatsApp or Telegram.</strong> Genuine contact comes from the platform's own email domain or its app.</li>
+          <li><strong>No cheques, gift cards or "equipment deposits".</strong> These are always scams.</li>
+          <li><strong>Protect your identity documents.</strong> Upload them only inside the platform's own verification flow.</li>
+        </ul>
+        <p>Being legitimate does not make a platform pleasant. Read the terms on rejected work, pauses and account closure before you put in many hours.</p>
+      </section>
+
+      <section class="faq" id="paid">
+        <h2>{{ faqs[10][1] }}</h2>
+        <p>Either by the hour or by the task. Hourly work is tracked by the platform, sometimes with time-tracking software. Per-task work pays a fixed amount for each accepted item. Most platforms pay weekly or every two weeks, usually in US dollars, through a bank transfer or a payout service such as PayPal or Stripe.</p>
+        <p>Before starting, check three things in the platform's terms: the payout schedule, any minimum payout, and what happens to work that fails review.</p>
+      </section>
+
+      <section class="faq" id="tax">
+        <h2>{{ faqs[11][1] }}</h2>
+        <p>You are almost always an independent contractor, not an employee. That means no benefits, no paid leave, and usually no tax withheld: you declare the income and pay any tax yourself under the rules where you live. If you hold a visa, check that freelance work is allowed. If you are employed, check your contract for restrictions on outside work, particularly where your employer's confidential information could be involved.</p>
+        <p>This is general information, not tax or legal advice.</p>
+      </section>
+
+      <section class="faq" id="steady">
+        <h2>{{ faqs[12][1] }}</h2>
+        <p>For most people, no. Work comes in projects, and projects start, pause and end on the client's timetable. A busy month can be followed by a quiet one. Plan around that:</p>
+        <ul>
+          <li>Treat it as additional income unless you have months of consistent history on a platform.</li>
+          <li>Stay active on two or three platforms so one pause does not stop everything.</li>
+          <li>Use the <a href="{{ url('/') }}?length=6plus#board">project length filter</a> if you want longer engagements.</li>
+        </ul>
+      </section>
+
+      <section class="faq" id="countries">
+        <h2>{{ faqs[13][1] }}</h2>
+        <p>It varies by role. Of the {{ stats.jobs_text }} roles listed today, {{ '{:,}'.format(stats.worldwide) }} are open worldwide, and the rest name specific countries or regions ({{ stats.countries }} countries appear in today's listings) or do not say. Restrictions usually come from the client's requirements, the language of the work, or where the platform can legally pay people.</p>
+        <p>Use the "Open to" filter on the <a href="{{ url('/') }}#board">job board</a> and pick the country you live in. Do not use a VPN to appear somewhere else: platforms verify location and identity, and accounts are closed for it.</p>
+      </section>
+
+      <section class="faq" id="ai">
+        <h2>{{ faqs[14][1] }}</h2>
+        <p>Usually not, unless the project guidelines say so. The client is paying for human judgement, and work written by another AI is worthless to them. Platforms check for it, and it is one of the most common reasons contributors lose access, often without being paid for the flagged work. The same applies to interviews and assessments.</p>
+      </section>
+
+      <section class="faq" id="about">
+        <h2>{{ faqs[15][1] }}</h2>
+        <p>Every day {{ site.name }} reads the public job pages of the platforms it covers and puts every role into the same format: pay, category, who can apply, project length, hours per week and the platform it belongs to. When a platform does not state something, we say "Not stated" rather than guess. Project length and weekly hours are read from the description when the platform does not list them separately, so check the original listing before relying on them.</p>
+        <p>{{ site.name }} is free to use. Some links to platforms are referral links, which means we may earn a bonus if you join or are accepted through them, at no cost to you. Referral links are marked next to the button, and they never affect which jobs are shown or how they are ordered.</p>
+        <p>{{ site.name }} is not affiliated with the platforms and does not hire for any role. Applications, screening and payment are handled entirely by the platform.</p>
+      </section>
+
+      <p style="margin-top:20px"><a class="btn btn-gold" href="{{ url('/') }}#board">Browse {{ stats.jobs_text }} open jobs</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

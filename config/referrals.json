@@ -1,0 +1,21 @@
+{
+  "_how_this_works": [
+    "This is where your referral links live. Leave a value empty (\"\") and the site simply links to the job or platform as crawled.",
+    "signup_link: your full referral link for joining the platform. Used on every 'Join' button for that platform.",
+    "job_link_suffix: text added to the end of every job link from that platform, for platforms whose referral code works on any job URL. Example: referralCode=abc123",
+    "When both are set, job buttons use the job link plus the suffix (so people land on the exact job) and Join buttons use signup_link.",
+    "When only signup_link is set, job buttons use it too."
+  ],
+  "mercor":         { "signup_link": "", "job_link_suffix": "" },
+  "micro1":         { "signup_link": "", "job_link_suffix": "" },
+  "terac":          { "signup_link": "", "job_link_suffix": "" },
+  "handshake":      { "signup_link": "", "job_link_suffix": "" },
+  "turing":         { "signup_link": "", "job_link_suffix": "" },
+  "alignerr":       { "signup_link": "", "job_link_suffix": "" },
+  "mindrift":       { "signup_link": "", "job_link_suffix": "" },
+  "rws":            { "signup_link": "", "job_link_suffix": "" },
+  "outlier":        { "signup_link": "", "job_link_suffix": "" },
+  "dataannotation": { "signup_link": "", "job_link_suffix": "" },
+  "crowdgen":       { "signup_link": "", "job_link_suffix": "" },
+  "oneforma":       { "signup_link": "", "job_link_suffix": "" }
+}

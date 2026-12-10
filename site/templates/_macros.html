@@ -1,0 +1,49 @@
+{# Shared pieces. The job card here must stay in step with cardHtml() in static/js/board.js. #}
+
+{% macro icon(name) -%}
+<svg class="ic" aria-hidden="true"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro open_to(job) -%}
+{%- if job.location.worldwide -%}Worldwide
+{%- elif job.location.text -%}{{ job.location.text }}
+{%- elif job.location.note and job.location.note|lower == 'remote' -%}Remote, countries not stated
+{%- else -%}Not stated{%- endif -%}
+{%- endmacro %}
+
+{% macro job_card(job) %}
+<article class="card" data-id="{{ job.slug }}">
+  <header class="card-head">
+    <span class="mono" aria-hidden="true">{{ job.platform_name[0]|upper }}</span>
+    <div class="card-title">
+      <h3><a href="{{ job.page_url }}">{{ job.title }}</a></h3>
+      <p class="card-sub"><a href="{{ url('/platforms/' ~ job.platform ~ '/') }}">{{ job.platform_name }}</a><span aria-hidden="true"> · </span>{{ job.category_name }}</p>
+    </div>
+    <button class="save" type="button" data-save="{{ job.slug }}" aria-pressed="false" aria-label="Save job: {{ job.title }}">{{ icon('star') }}</button>
+  </header>
+  <div class="card-pay">
+    <span class="pay{% if not job.pay.text %} pay-none{% endif %}">{{ job.pay.text or 'Pay not stated' }}</span>
+    <span class="chip chip-{{ job.level }}">{{ job.level_name }}</span>
+  </div>
+  <dl class="facts">
+    <div><dt>{{ icon('globe') }}Open to</dt><dd>{{ open_to(job) }}</dd></div>
+    <div><dt>{{ icon('hourglass') }}Project length</dt><dd>{{ job.duration.text or 'Not stated' }}</dd></div>
+    <div><dt>{{ icon('clock') }}Hours per week</dt><dd>{{ job.hours.text or 'Not stated' }}</dd></div>
+  </dl>
+  <p class="card-summary">{{ job.summary }}</p>
+  <footer class="card-foot">
+    <a class="btn btn-ghost btn-sm" href="{{ job.page_url }}">View job</a>
+    <span class="when">{% if job.date_text %}{{ 'Posted' if job.posted_at else 'Added' }} {{ job.date_text }}{% endif %}</span>
+  </footer>
+</article>
+{% endmacro %}
+
+{% macro job_row(job) %}
+<li class="row">
+  <div class="row-main">
+    <a class="row-title" href="{{ job.page_url }}">{{ job.title }}</a>
+    <span class="row-sub">{{ job.category_name }} · {{ job.level_name }} · {{ open_to(job) }}</span>
+  </div>
+  <span class="row-pay{% if not job.pay.text %} pay-none{% endif %}">{{ job.pay.text or 'Pay not stated' }}</span>
+</li>
+{% endmacro %}
